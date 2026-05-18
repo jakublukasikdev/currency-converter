@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.currencyapp.controller.MainController"
+      styleClass="root-container"
+      spacing="0"
+      prefWidth="520" prefHeight="720">
+
+    <!-- HEADER -->
+    <VBox styleClass="header" alignment="CENTER" spacing="4">
+        <Label text="💱 Currency Converter" styleClass="app-title"/>
+        <Label fx:id="statusLabel" text="Pobieranie kursów..." styleClass="status-label"/>
+    </VBox>
+
+    <!-- TAB PANE -->
+    <TabPane fx:id="tabPane" styleClass="main-tabs" VBox.vgrow="ALWAYS">
+
+        <!-- TAB 1: CONVERTER -->
+        <Tab text="Konwerter" closable="false">
+            <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                <VBox spacing="20" styleClass="tab-content">
+
+                    <!-- Amount Input -->
+                    <VBox spacing="6" styleClass="input-group">
+                        <Label text="KWOTA" styleClass="field-label"/>
+                        <TextField fx:id="amountField"
+                                   promptText="0.00"
+                                   styleClass="amount-input"/>
+                    </VBox>
+
+                    <!-- Currency selectors row -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="WALUTA ŹRÓDŁOWA" styleClass="field-label"/>
+                            <ComboBox fx:id="fromCurrencyBox"
+                                      styleClass="currency-combo"
+                                      maxWidth="Infinity"/>
+                        </VBox>
+
+                        <VBox alignment="CENTER" styleClass="swap-container">
+                            <Button fx:id="swapButton"
+                                    text="⇄"
+                                    styleClass="swap-button"
+                                    onAction="#onSwap"/>
+                        </VBox>
+
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="WALUTA DOCELOWA" styleClass="field-label"/>
+                            <ComboBox fx:id="toCurrencyBox"
+                                      styleClass="currency-combo"
+                                      maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Convert Button -->
+                    <Button fx:id="convertButton"
+                            text="PRZELICZ"
+                            styleClass="convert-button"
+                            maxWidth="Infinity"
+                            onAction="#onConvert"/>
+
+                    <!-- Result -->
+                    <VBox styleClass="result-card" spacing="8">
+                        <Label fx:id="resultLabel"
+                               text="—"
+                               styleClass="result-value"
+                               wrapText="true"/>
+                        <Label fx:id="rateLabel"
+                               text=""
+                               styleClass="rate-label"/>
+                    </VBox>
+
+                    <!-- Favorite Button -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button fx:id="favoriteButton"
+                                text="☆  Dodaj do ulubionych"
+                                styleClass="favorite-button"
+                                onAction="#onToggleFavorite"/>
+                        <Button text="↺  Odśwież kursy"
+                                styleClass="refresh-button"
+                                onAction="#onRefresh"/>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <!-- TAB 2: CHART -->
+        <Tab text="Wykres" closable="false">
+            <VBox spacing="12" styleClass="tab-content">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="chart-controls">
+                    <Label text="Para:" styleClass="field-label"/>
+                    <ComboBox fx:id="chartFromBox" styleClass="currency-combo-sm"/>
+                    <Label text="→" styleClass="arrow-label"/>
+                    <ComboBox fx:id="chartToBox" styleClass="currency-combo-sm"/>
+                    <Button text="Pokaż" styleClass="chart-btn" onAction="#onLoadChart"/>
+                </HBox>
+
+                <LineChart fx:id="historyChart"
+                           styleClass="history-chart"
+                           VBox.vgrow="ALWAYS"
+                           animated="false">
+                    <xAxis>
+                        <CategoryAxis fx:id="chartXAxis" label="Data"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="chartYAxis" label="Kurs"/>
+                    </yAxis>
+                </LineChart>
+
+                <Label fx:id="chartStatusLabel" text="" styleClass="chart-status"/>
+            </VBox>
+        </Tab>
+
+        <!-- TAB 3: FAVORITES -->
+        <Tab text="Ulubione" closable="false">
+            <VBox spacing="12" styleClass="tab-content">
+                <Label text="Ulubione pary walut" styleClass="section-title"/>
+                <Label text="Kliknij parę, aby ją załadować do konwertera."
+                       styleClass="hint-label" wrapText="true"/>
+                <ListView fx:id="favoritesListView"
+                          styleClass="favorites-list"
+                          VBox.vgrow="ALWAYS"
+                          onMouseClicked="#onFavoriteSelected"/>
+                <HBox spacing="10">
+                    <Button text="🗑  Usuń zaznaczoną"
+                            styleClass="delete-button"
+                            onAction="#onRemoveFavorite"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>

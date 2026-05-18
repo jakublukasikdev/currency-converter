@@ -1,0 +1,12 @@
+com\currencyapp\model\ExchangeRateResult.class
+com\currencyapp\service\ExchangeRateService.class
+com\currencyapp\service\FavoritesService.class
+com\currencyapp\util\CurrencyData.class
+com\currencyapp\controller\MainController.class
+com\currencyapp\MainApp.class
+com\currencyapp\model\FavoritePair.class
+module-info.class
+com\currencyapp\util\CacheManager$1.class
+com\currencyapp\service\FavoritesService$1.class
+com\currencyapp\util\CacheManager.class
+com\currencyapp\model\Currency.class
